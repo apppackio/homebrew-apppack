@@ -5,21 +5,21 @@
 class Apppack < Formula
   desc "CLI for AppPack.io"
   homepage "https://apppack.io"
-  version "4.8.1"
+  version "4.8.2"
   license "Apache-2.0"
 
   on_macos do
     on_intel do
-      url "https://github.com/apppackio/apppack/releases/download/v4.8.1/apppack_4.8.1_Darwin_x86_64.tar.gz"
-      sha256 "6ee4e3ac62020c80e37c56e0a715a53384577358db59384565855a7629a37b78"
+      url "https://github.com/apppackio/apppack/releases/download/v4.8.2/apppack_4.8.2_Darwin_x86_64.tar.gz"
+      sha256 "4b4c0860bf31b268d1fa9cedc2a65a1657242e92714e3daf98a73b265e91c686"
 
       def install
         bin.install "apppack"
       end
     end
     on_arm do
-      url "https://github.com/apppackio/apppack/releases/download/v4.8.1/apppack_4.8.1_Darwin_arm64.tar.gz"
-      sha256 "07a5ea301c48893c5ea77f5e4cf2a79ee46e92baa968139954842cb7167bab1d"
+      url "https://github.com/apppackio/apppack/releases/download/v4.8.2/apppack_4.8.2_Darwin_arm64.tar.gz"
+      sha256 "d96b5518dc45808ae208453971a5ea76d3914c9080c0e55d74c0b2aa561ccbc9"
 
       def install
         bin.install "apppack"
@@ -30,8 +30,8 @@ class Apppack < Formula
   on_linux do
     on_intel do
       if Hardware::CPU.is_64_bit?
-        url "https://github.com/apppackio/apppack/releases/download/v4.8.1/apppack_4.8.1_Linux_x86_64.tar.gz"
-        sha256 "89828c563ee7881dd0e8d48e94a3786c07e70c085399e7f90546dd747db9cb7e"
+        url "https://github.com/apppackio/apppack/releases/download/v4.8.2/apppack_4.8.2_Linux_x86_64.tar.gz"
+        sha256 "52598e294df0a96e29a6b49421520edb4ecfd0e8b8aa531e3496aa7065abfef0"
 
         def install
           bin.install "apppack"
@@ -40,8 +40,8 @@ class Apppack < Formula
     end
     on_arm do
       if Hardware::CPU.is_64_bit?
-        url "https://github.com/apppackio/apppack/releases/download/v4.8.1/apppack_4.8.1_Linux_arm64.tar.gz"
-        sha256 "17a65a8402a428b3b7c27ce8033007cdfb0d59c8445ddb66013f846801e5024d"
+        url "https://github.com/apppackio/apppack/releases/download/v4.8.2/apppack_4.8.2_Linux_arm64.tar.gz"
+        sha256 "8210b77a149c79b6eae8879a135d87bb905db6eff2b04cce95ab719759ac5cab"
 
         def install
           bin.install "apppack"
