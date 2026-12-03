@@ -11,7 +11,7 @@ class Apppack < Formula
   on_macos do
     if Hardware::CPU.intel?
       url "https://github.com/apppackio/apppack/releases/download/v4.9.0/apppack_4.9.0_Darwin_x86_64.tar.gz"
-      sha256 "b671ad8a16a3453747e81301fdf2e1753ef5799891cee96e58bcbedbeeb0c1e7"
+      sha256 "fe202e974512f75bc9b2a003648ce8b81877b738bdda7b64a97e5c94673b180f"
 
       define_method(:install) do
         bin.install "apppack"
@@ -19,7 +19,7 @@ class Apppack < Formula
     end
     if Hardware::CPU.arm?
       url "https://github.com/apppackio/apppack/releases/download/v4.9.0/apppack_4.9.0_Darwin_arm64.tar.gz"
-      sha256 "d121b25e95a660135ff0bcd24ebf5c6eb583f2c313e3541a031aa3a7396c72c3"
+      sha256 "81fafddb0ecad650f734c460889513ad5e358aa5e3df710fb61057a0a67e1f45"
 
       define_method(:install) do
         bin.install "apppack"
@@ -30,14 +30,14 @@ class Apppack < Formula
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
       url "https://github.com/apppackio/apppack/releases/download/v4.9.0/apppack_4.9.0_Linux_x86_64.tar.gz"
-      sha256 "523d676f93ac852416bdfc54a1d71450848cfbcecc3bd58e0ebf077772d8de9a"
+      sha256 "f3ef53e3fa1faf7b97d24a41e3ebc77eb02a3452f9a80b6bb3745aed1302e354"
       define_method(:install) do
         bin.install "apppack"
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
       url "https://github.com/apppackio/apppack/releases/download/v4.9.0/apppack_4.9.0_Linux_arm64.tar.gz"
-      sha256 "4318b75e3304d2ba725aa3929d2d393fa43bc5e3f0ff4354fa2f469dad269571"
+      sha256 "d78372fa395e4600ea70c032ce7e201dfe3521406af218eb47e4093fde01d26e"
       define_method(:install) do
         bin.install "apppack"
       end
