@@ -5,47 +5,41 @@
 class Apppack < Formula
   desc "CLI for AppPack.io"
   homepage "https://apppack.io"
-  version "4.8.4"
+  version "4.9.0"
   license "Apache-2.0"
 
   on_macos do
-    on_intel do
-      url "https://github.com/apppackio/apppack/releases/download/v4.8.4/apppack_4.8.4_Darwin_x86_64.tar.gz"
-      sha256 "e03a8ba7e460c621fd31b163e69f11342bdbe57af3c7d91847190d0b3a847424"
+    if Hardware::CPU.intel?
+      url "https://github.com/apppackio/apppack/releases/download/v4.9.0/apppack_4.9.0_Darwin_x86_64.tar.gz"
+      sha256 "b671ad8a16a3453747e81301fdf2e1753ef5799891cee96e58bcbedbeeb0c1e7"
 
-      def install
+      define_method(:install) do
         bin.install "apppack"
       end
     end
-    on_arm do
-      url "https://github.com/apppackio/apppack/releases/download/v4.8.4/apppack_4.8.4_Darwin_arm64.tar.gz"
-      sha256 "3ca324cef81a3ca97f16644d5ce9be4c34a2eead104e5ade3e3c7b43ceff998c"
+    if Hardware::CPU.arm?
+      url "https://github.com/apppackio/apppack/releases/download/v4.9.0/apppack_4.9.0_Darwin_arm64.tar.gz"
+      sha256 "d121b25e95a660135ff0bcd24ebf5c6eb583f2c313e3541a031aa3a7396c72c3"
 
-      def install
+      define_method(:install) do
         bin.install "apppack"
       end
     end
   end
 
   on_linux do
-    on_intel do
-      if Hardware::CPU.is_64_bit?
-        url "https://github.com/apppackio/apppack/releases/download/v4.8.4/apppack_4.8.4_Linux_x86_64.tar.gz"
-        sha256 "f76d6e2828ae1fbadd4072a6082ee629580aa3b51104f3d22a402e286dd89319"
-
-        def install
-          bin.install "apppack"
-        end
+    if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
+      url "https://github.com/apppackio/apppack/releases/download/v4.9.0/apppack_4.9.0_Linux_x86_64.tar.gz"
+      sha256 "523d676f93ac852416bdfc54a1d71450848cfbcecc3bd58e0ebf077772d8de9a"
+      define_method(:install) do
+        bin.install "apppack"
       end
     end
-    on_arm do
-      if Hardware::CPU.is_64_bit?
-        url "https://github.com/apppackio/apppack/releases/download/v4.8.4/apppack_4.8.4_Linux_arm64.tar.gz"
-        sha256 "445e7a38ebe23762f55ff826345496ce54d0ebdd4323335ddb5996cec1dd6047"
-
-        def install
-          bin.install "apppack"
-        end
+    if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
+      url "https://github.com/apppackio/apppack/releases/download/v4.9.0/apppack_4.9.0_Linux_arm64.tar.gz"
+      sha256 "4318b75e3304d2ba725aa3929d2d393fa43bc5e3f0ff4354fa2f469dad269571"
+      define_method(:install) do
+        bin.install "apppack"
       end
     end
   end
